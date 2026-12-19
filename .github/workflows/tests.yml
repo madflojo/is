@@ -24,4 +24,18 @@ jobs:
       run: |
         /usr/local/go/bin/go test -v -race -covermode=atomic -coverprofile=coverage.out ./...
     - name: Upload coverage to Codecov
+      id: authenticated_upload
+      if: >-
+        github.repository == 'madflojo/is' &&
+        github.actor != 'dependabot[bot]' &&
+        ((github.event_name != 'pull_request' && github.ref == 'refs/heads/main') ||
+         (github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.event.pull_request.user.login != 'dependabot[bot]'))
+      uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
+      with:
+        token: ${{ secrets.CODECOV_TOKEN }}
+        fail_ci_if_error: true
+    - name: Upload coverage without credentials
+      if: steps.authenticated_upload.outcome == 'skipped'
       uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
