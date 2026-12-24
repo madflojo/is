@@ -2,9 +2,8 @@
 
 ![Actions Status](https://github.com/madflojo/is/actions/workflows/tests.yml/badge.svg?branch=main)
 [![codecov](https://codecov.io/gh/madflojo/is/branch/main/graph/badge.svg?token=H9C9B6I0AS)](https://codecov.io/gh/madflojo/is)
-[![Go Report Card](https://goreportcard.com/badge/github.com/madflojo/is)](https://goreportcard.com/report/github.com/madflojo/is)
 [![Go Reference](https://pkg.go.dev/badge/github.com/madflojo/is.svg)](https://pkg.go.dev/github.com/madflojo/is)
-[![license](https://img.shields.io/github/license/madflojo/is.svg?maxAge=2592000)](https://github.com/madflojo/is/LICENSE)
+[![license](https://img.shields.io/github/license/madflojo/is.svg?maxAge=2592000)](LICENSE)
 
 ## Introduction
 
